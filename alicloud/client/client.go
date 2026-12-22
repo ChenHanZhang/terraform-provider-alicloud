@@ -181,8 +181,65 @@ type AliyunClient struct {
 	Features features.Features
 }
 
+<<<<<<< HEAD:alicloud/client/client.go
 func NewClient(c *config.Config) (*AliyunClient, error) {
 	return NewClientWithValidRegions(c, config.ValidRegions)
+=======
+type ApiVersion string
+
+const (
+	ApiVersion20140526 = ApiVersion("2014-05-26")
+	ApiVersion20160815 = ApiVersion("2016-08-15")
+	ApiVersion20140515 = ApiVersion("2014-05-15")
+)
+
+const businessInfoKey = "Terraform"
+
+const DefaultClientRetryCountSmall = 5
+
+const DefaultClientRetryCountMedium = 10
+
+const DefaultClientRetryCountLarge = 15
+
+const Terraform = "HashiCorp-Terraform"
+
+const Provider = "Terraform-Provider"
+
+const Module = "Terraform-Module"
+
+const TerraformTraceId = "TerraformTraceId"
+
+var goSdkMutex = sync.RWMutex{} // The Go SDK is not thread-safe
+var loadSdkfromRemoteMutex = sync.Mutex{}
+var loadSdkEndpointMutex = sync.Mutex{}
+
+// The main version number that is being run at the moment.
+var providerVersion = "2.2.1"
+
+// Temporarily maintain map for old ecs client methods and store special endpoint information
+var EndpointMap = map[string]string{
+	"cn-shenzhen-su18-b01":        "ecs.aliyuncs.com",
+	"cn-beijing":                  "ecs.aliyuncs.com",
+	"cn-shenzhen-st4-d01":         "ecs.aliyuncs.com",
+	"cn-haidian-cm12-c01":         "ecs.aliyuncs.com",
+	"cn-hangzhou-internal-prod-1": "ecs.aliyuncs.com",
+	"cn-qingdao":                  "ecs.aliyuncs.com",
+	"cn-shanghai":                 "ecs.aliyuncs.com",
+	"cn-shanghai-finance-1":       "ecs.aliyuncs.com",
+	"cn-hongkong":                 "ecs.aliyuncs.com",
+	"us-west-1":                   "ecs.aliyuncs.com",
+	"cn-shenzhen":                 "ecs.aliyuncs.com",
+	"cn-shanghai-et15-b01":        "ecs.aliyuncs.com",
+	"cn-hangzhou-bj-b01":          "ecs.aliyuncs.com",
+	"cn-zhangbei-na61-b01":        "ecs.aliyuncs.com",
+	"cn-shenzhen-finance-1":       "ecs.aliyuncs.com",
+	"cn-shanghai-et2-b01":         "ecs.aliyuncs.com",
+	"ap-southeast-1":              "ecs.aliyuncs.com",
+	"cn-beijing-nu16-b01":         "ecs.aliyuncs.com",
+	"us-east-1":                   "ecs.aliyuncs.com",
+	"cn-fujian":                   "ecs.aliyuncs.com",
+	"cn-hangzhou":                 "ecs.aliyuncs.com",
+>>>>>>> 134f7a3ef (chore: prepare provider version 2.2.1 for alpha testing):alicloud/connectivity/client.go
 }
 
 // Client for AliyunClient
